@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Equipos - TECNOÁCORA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #1e4970;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button, .volver {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #1e4970;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .volver:hover {
+            background: #15966b;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #123456;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        .btn-editar {
+            display: inline-block;
+            background: #15966b;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-editar:hover {
+            background: #0d704e;
+        }
+
+        .btn-eliminar {
+            background: #dc2626;
+            margin: 0;
+            padding: 9px 13px;
+        }
+
+        .btn-eliminar:hover {
+            background: #991b1b;
+        }
+
+        .form-eliminar {
+            display: inline-block;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>GESTIÓN DE EQUIPOS DE CÓMPUTO</h1>
+    <p>Sistema Web TECNOÁCORA - IESTP Ácora</p>
+</header>
+
+<main>
+
+    <h2>Registrar equipo</h2>
+
+    <p>Registra los equipos de cómputo de los laboratorios.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Código del equipo:</label>
+        <input type="text" name="codigo" placeholder="Ejemplo: PC-001" required>
+
+        <label>Nombre del equipo:</label>
+        <input type="text" name="nombre" placeholder="Computadora 01" required>
+
+        <label>Marca:</label>
+        <input type="text" name="marca" placeholder="Ejemplo: HP" required>
+
+        <label>Modelo:</label>
+        <input type="text" name="modelo" placeholder="Ejemplo: ProDesk 400" required>
+
+        <label>Número de serie:</label>
+        <input type="text" name="numero_serie" placeholder="Número de serie" required>
+
+        <label>Ubicación:</label>
+        <input type="text" name="ubicacion" placeholder="Laboratorio 1" required>
+
+        <label>Estado del equipo:</label>
+        <select name="estado" required>
+            <option value="Operativo">Operativo</option>
+            <option value="En mantenimiento">En mantenimiento</option>
+            <option value="Inoperativo">Inoperativo</option>
+        </select>
+
+        <button type="submit">Registrar equipo</button>
+    </form>
+
+    <hr>
+
+    <h2>Equipos registrados</h2>
+
+    {% if registros %}
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Número de serie</th>
+                    <th>Ubicación</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for equipo in registros %}
+
+                <tr>
+                    <td>{{ equipo.codigo }}</td>
+                    <td>{{ equipo.nombre }}</td>
+                    <td>{{ equipo.marca }}</td>
+                    <td>{{ equipo.modelo }}</td>
+                    <td>{{ equipo.numero_serie }}</td>
+                    <td>{{ equipo.ubicacion }}</td>
+                    <td>{{ equipo.estado }}</td>
+
+                    <td>
+                        <a class="btn-editar"
+                           href="{% url 'editar_equipo' equipo.id %}">
+                            Editar
+                        </a>
+
+                        <form class="form-eliminar"
+                              method="POST"
+                              action="{% url 'eliminar_equipo' equipo.id %}"
+                              onsubmit="return confirm('¿Estás seguro de eliminar este equipo?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="btn-eliminar">
+                                Eliminar
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+        <p>Todavía no hay equipos registrados.</p>
+
+    {% endif %}
+
+    <a class="volver" href="{% url 'inicio' %}">
+        Volver al inicio
+    </a>
+
+</main>
+
+</body>
+</html>

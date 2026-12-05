@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incidencias - TECNOÁCORA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #1e4970;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button, .volver {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #1e4970;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .volver:hover {
+            background: #15966b;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #123456;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        .mensaje-vacio {
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>GESTIÓN DE INCIDENCIAS</h1>
+    <p>Sistema Web TECNOÁCORA - IESTP Ácora</p>
+</header>
+
+<main>
+
+    <h2>Registro de incidencias</h2>
+
+    <p>Registra los problemas y fallas de los equipos de cómputo.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Código del equipo:</label>
+        <input type="text" name="codigo_equipo"
+               placeholder="Ejemplo: PC-001" required>
+
+        <label>Nombre del equipo:</label>
+        <input type="text" name="nombre_equipo"
+               placeholder="Nombre de la computadora" required>
+
+        <label>Tipo de incidencia:</label>
+        <select name="tipo" required>
+            <option value="">Seleccionar incidencia</option>
+            <option value="Hardware">Problema de hardware</option>
+            <option value="Software">Problema de software</option>
+            <option value="Internet">Problema de internet</option>
+            <option value="Sistema operativo">Falla del sistema operativo</option>
+            <option value="Otro">Otro</option>
+        </select>
+
+        <label>Fecha de incidencia:</label>
+        <input type="date" name="fecha" required>
+
+        <label>Descripción del problema:</label>
+        <textarea name="descripcion" rows="4"
+                  placeholder="Describe la falla encontrada..."
+                  required></textarea>
+
+        <label>Estado:</label>
+        <select name="estado" required>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Solucionado">Solucionado</option>
+        </select>
+
+        <button type="submit">Registrar incidencia</button>
+    </form>
+
+    <hr>
+
+    <h2>Incidencias registradas</h2>
+
+    {% if registros %}
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Equipo</th>
+                    <th>Tipo</th>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for incidencia in registros %}
+                <tr>
+                    <td>{{ incidencia.codigo_equipo }}</td>
+                    <td>{{ incidencia.nombre_equipo }}</td>
+                    <td>{{ incidencia.get_tipo_display }}</td>
+                    <td>{{ incidencia.fecha|date:"d/m/Y" }}</td>
+                    <td>{{ incidencia.descripcion }}</td>
+                    <td>{{ incidencia.estado }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="mensaje-vacio">
+            Todavía no hay incidencias registradas.
+        </p>
+    {% endif %}
+
+    <a class="volver" href="{% url 'inicio' %}">Volver al inicio</a>
+
+</main>
+
+</body>
+</html>

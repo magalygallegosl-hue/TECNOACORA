@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Equipo - TECNOÁCORA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #1e4970;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button, .volver {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #1e4970;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .volver:hover {
+            background: #15966b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>EDITAR EQUIPO DE CÓMPUTO</h1>
+    <p>Sistema Web TECNOÁCORA - IESTP Ácora</p>
+</header>
+
+<main>
+
+    <h2>Modificar información del equipo</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Código del equipo:</label>
+        <input type="text" name="codigo" value="{{ equipo.codigo }}" required>
+
+        <label>Nombre del equipo:</label>
+        <input type="text" name="nombre" value="{{ equipo.nombre }}" required>
+
+        <label>Marca:</label>
+        <input type="text" name="marca" value="{{ equipo.marca }}" required>
+
+        <label>Modelo:</label>
+        <input type="text" name="modelo" value="{{ equipo.modelo }}" required>
+
+        <label>Número de serie:</label>
+        <input type="text" name="numero_serie" value="{{ equipo.numero_serie }}" required>
+
+        <label>Ubicación:</label>
+        <input type="text" name="ubicacion" value="{{ equipo.ubicacion }}" required>
+
+        <label>Estado del equipo:</label>
+        <select name="estado" required>
+            <option value="Operativo" {% if equipo.estado == 'Operativo' %}selected{% endif %}>Operativo</option>
+            <option value="En mantenimiento" {% if equipo.estado == 'En mantenimiento' %}selected{% endif %}>En mantenimiento</option>
+            <option value="Inoperativo" {% if equipo.estado == 'Inoperativo' %}selected{% endif %}>Inoperativo</option>
+        </select>
+
+        <button type="submit">Guardar cambios</button>
+
+        <a class="volver" href="{% url 'equipos' %}">Cancelar</a>
+    </form>
+
+</main>
+
+</body>
+</html>

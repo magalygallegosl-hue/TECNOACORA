@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema Web TECNOÁCORA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #333;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 12px;
+            font-size: 30px;
+        }
+
+        header p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #1e4970;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            display: inline-block;
+            padding: 8px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #15966b;
+            border-radius: 5px;
+        }
+
+        main {
+            padding: 35px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .bienvenida {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .bienvenida h2 {
+            color: #123456;
+            margin-bottom: 15px;
+        }
+
+        .bienvenida p {
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .contenedor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 22px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 28px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px #00000015;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px #00000025;
+        }
+
+        .tarjeta h2 {
+            color: #1e4970;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .numero {
+            font-size: 35px;
+            font-weight: bold;
+            color: #15966b;
+            margin-bottom: 10px;
+        }
+
+        .accesos {
+            margin-top: 35px;
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+        }
+
+        .accesos h2 {
+            color: #123456;
+            margin-bottom: 20px;
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .botones a {
+            background: #1e4970;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .botones a:hover {
+            background: #15966b;
+        }
+
+        footer {
+            background: #123456;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <h1>SISTEMA WEB TECNOÁCORA</h1>
+
+        <p>
+            Plataforma Web para la Gestión, Control y Monitoreo
+            de Equipos de Cómputo del IESTP Ácora
+        </p>
+
+        <p>
+            Instituto de Educación Superior Tecnológico Público Ácora
+        </p>
+    </header>
+
+    <!-- MENU DE NAVEGACION -->
+    <nav>
+        <a href="{% url 'inicio' %}">Inicio</a>
+        <a href="{% url 'equipos' %}">Equipos</a>
+        <a href="{% url 'incidencias' %}">Incidencias</a>
+        <a href="{% url 'mantenimiento' %}">Mantenimiento</a>
+        <a href="{% url 'reportes' %}">Reportes</a>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- BIENVENIDA -->
+        <section class="bienvenida">
+
+            <h2>Bienvenido a TECNOÁCORA</h2>
+
+            <p>
+                Sistema web diseñado para administrar, controlar
+                y monitorear los equipos de cómputo del Instituto
+                de Educación Superior Tecnológico Público Ácora.
+            </p>
+
+            <p>
+                Esta plataforma permite gestionar los equipos,
+                registrar incidencias, controlar mantenimientos
+                y consultar reportes de la infraestructura tecnológica.
+            </p>
+
+        </section>
+
+        <!-- TARJETAS DE RESUMEN -->
+        <section class="contenedor">
+
+            <div class="tarjeta">
+                <h2>Total de equipos</h2>
+                <p class="numero">{{ total_equipos }}</p>
+                <p>Computadoras registradas</p>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Equipos operativos</h2>
+                <p class="numero">{{ equipos_operativos }}</p>
+                <p>Equipos funcionando</p>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Mantenimiento</h2>
+                <p class="numero">{{ equipos_mantenimiento }}</p>
+                <p>Equipos en mantenimiento</p>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Incidencias</h2>
+                <p class="numero">{{ total_incidencias }}</p>
+                <p>Problemas registrados</p>
+            </div>
+
+        </section>
+
+        <!-- ACCESOS RAPIDOS -->
+        <section class="accesos">
+
+            <h2>Accesos rápidos al sistema</h2>
+
+            <div class="botones">
+
+                <a href="{% url 'equipos' %}">
+                    Registrar equipos
+                </a>
+
+                <a href="{% url 'incidencias' %}">
+                    Registrar incidencias
+                </a>
+
+                <a href="{% url 'mantenimiento' %}">
+                    Gestionar mantenimiento
+                </a>
+
+                <a href="{% url 'reportes' %}">
+                    Consultar reportes
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <p>
+            © 2026 SISTEMA WEB TECNOÁCORA - IESTP Ácora
+        </p>
+
+        <p>
+            Gestión y monitoreo de equipos de cómputo
+        </p>
+    </footer>
+
+</body>
+</html>
